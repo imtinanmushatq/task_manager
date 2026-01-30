@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>web socket</title>
+</head>
+<body>
+<h1>hello</h1>
+    <script>
+     const ws = new WebSocket("ws://localhost:8000/ws/tasks");
+
+  ws.onopen = () => {
+    console.log("Connected to server!");
+    ws.send(JSON.stringify({ task: "Complete client code" }));
+  };
+
+  ws.onmessage = (event) => {
+    console.log("Message from server:", event.data);
+  };
+
+  ws.onclose = () => {
+    console.log("Connection closed");
+  };
+
+  ws.onerror = (error) => {
+    console.error("WebSocket error:", error);
+  };
+  </script>
+</body>
+</html>
